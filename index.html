@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Joyería Verobella</title>
+    <meta name="description" content="Joyería Verobella: joyas de oro de 18k, colección, reparaciones y atención en tienda.">
+    <link rel="icon" href="img/logo-transparent.png">
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20..48,100..700,0..1,-50..200&icon_names=arrow_upward,build,chevron_left,chevron_right,close,favorite,local_shipping,menu,redeem,verified">
+    <link rel="stylesheet" href="css/style.css">
+    <script src="js/main.js" defer></script>
+</head>
+
+<body id="top">
+
+    <header class="site-header">
+        <div class="header-logo">
+            <img src="img/logo-transparent.png" alt="Logotipo de Verobella">
+        </div>
+        <nav class="main-nav" id="main-nav" aria-label="Navegación principal">
+            <a href="#top">Inicio</a>
+            <a href="#collection">Colección</a>
+            <a href="#repair">Reparaciones</a>
+            <a href="#catalog">Catálogo</a>
+            <a href="#contact">Contacto</a>
+        </nav>
+        <div class="header-actions">
+            <button class="icon-button" id="favorites-button" type="button" aria-label="Favoritos">
+                <span class="material-symbols-outlined">favorite</span>
+                <span class="favorites-count is-empty" id="favorites-count">0</span>
+            </button>
+            <button class="icon-button menu-button" id="menu-button" type="button" aria-label="Abrir menú" aria-expanded="false" aria-controls="main-nav">
+                <span class="material-symbols-outlined">menu</span>
+            </button>
+        </div>
+    </header>
+
+    <section class="hero" id="hero">
+        <img class="hero-image" src="img/jewelry.jpg" alt="">
+        <div class="hero-content">
+            <h1 class="hero-title">Joyería de oro de 18k para llevar cada día</h1>
+            <p class="hero-text">Descubre nuestra nueva colección, o tráenos esa pieza que tanto quieres y la reparamos.</p>
+            <div class="hero-actions">
+                <a class="button button-primary" href="#collection">Ver la colección</a>
+                <a class="button button-outline" href="#repair">Servicio de reparación</a>
+            </div>
+        </div>
+    </section>
+
+    <main>
+        <div class="benefits" id="benefits" role="group" aria-label="Por qué elegirnos">
+            <button class="benefit panel" type="button" data-info="certified">
+                <span class="material-symbols-outlined">verified</span>
+                <span class="benefit-info">
+                    <span class="benefit-title">Oro de 18k certificado</span>
+                    <span class="benefit-text">Todas las piezas llevan contraste.</span>
+                    <span class="benefit-more">Ver más</span>
+                </span>
+            </button>
+            <button class="benefit panel" type="button" data-info="shipping">
+                <span class="material-symbols-outlined">local_shipping</span>
+                <span class="benefit-info">
+                    <span class="benefit-title">Envío gratuito</span>
+                    <span class="benefit-text">En pedidos superiores a 500€.</span>
+                    <span class="benefit-more">Ver más</span>
+                </span>
+            </button>
+            <button class="benefit panel" type="button" data-info="gift">
+                <span class="material-symbols-outlined">redeem</span>
+                <span class="benefit-info">
+                    <span class="benefit-title">Envoltorio de regalo</span>
+                    <span class="benefit-text">Incluido en todos los pedidos.</span>
+                    <span class="benefit-more">Ver más</span>
+                </span>
+            </button>
+            <button class="benefit panel" type="button" data-info="repair">
+                <span class="material-symbols-outlined">build</span>
+                <span class="benefit-info">
+                    <span class="benefit-title">Servicio de reparación</span>
+                    <span class="benefit-text">Arreglamos tu joya en tienda.</span>
+                    <span class="benefit-more">Ver más</span>
+                </span>
+            </button>
+        </div>
+
+        <section id="best-sellers">
+            <h2 class="section-title">Más vendidos</h2>
+            <div class="card-grid">
+                <article class="gallery-card card-best" data-id="best-1" data-price="1800">
+                    <div class="card-image"><img src="img/mostsell.jpg" alt="Collar de oro de 18k, Diamante"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Diamante</p>
+                        <p class="card-price">1.800€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-best" data-id="best-2" data-price="760">
+                    <div class="card-image"><img src="img/mostsell2.jpg" alt="Collar de oro blanco de 18k, Estrellas"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro blanco de 18k, Estrellas</p>
+                        <p class="card-price">760€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-best" data-id="best-3" data-price="530">
+                    <div class="card-image"><img src="img/mostsell3.jpg" alt="Collar de oro de 18k, Aro"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Aro</p>
+                        <p class="card-price">530€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+            </div>
+        </section>
+
+        <section id="new-collection">
+            <h2 class="section-title">Nueva colección</h2>
+            <div class="card-grid">
+                <article class="gallery-card card-new-1" data-id="new-1" data-price="920">
+                    <div class="card-image"><img src="img/jewelry.jpg" alt="Collar de oro de 18k, Esmeralda"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Esmeralda</p>
+                        <p class="card-price">920€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-new-2" data-id="new-2" data-price="730">
+                    <div class="card-image"><img src="img/jewelry2.jpg" alt="Collar de oro de 18k, Zafiro"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Zafiro</p>
+                        <p class="card-price">730€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-new-3" data-id="new-3" data-price="1190">
+                    <div class="card-image"><img src="img/jewelry3.jpg" alt="Collar de oro de 18k, Rubí"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Rubí</p>
+                        <p class="card-price">1.190€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+            </div>
+        </section>
+
+        <section id="collection">
+            <h2 class="section-title">Colección</h2>
+            <div class="filter-bar">
+                <div>
+                    <p class="filter-label">Filtrar por precio</p>
+                    <p class="filter-count" id="filter-count" role="status"></p>
+                </div>
+                <div class="filter-controls">
+                    <button class="filter-button is-active" type="button" data-filter="all">Todos</button>
+                    <button class="filter-button" type="button" data-filter="under">Menos de 1.000€</button>
+                    <button class="filter-button" type="button" data-filter="over">1.000€ o más</button>
+                    <select class="sort-select" id="sort-select" aria-label="Ordenar productos">
+                        <option value="default">Ordenar: Destacados</option>
+                        <option value="asc">Precio: de menor a mayor</option>
+                        <option value="desc">Precio: de mayor a menor</option>
+                    </select>
+                </div>
+            </div>
+            <div class="card-grid card-grid-four" id="collection-grid">
+                <article class="gallery-card card-collection" data-id="col-1" data-price="1320">
+                    <div class="card-image"><img src="img/product.jpg" alt="Collar de oro de 18k, Cadena"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Cadena</p>
+                        <p class="card-price">1.320€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-collection" data-id="col-2" data-price="630">
+                    <div class="card-image"><img src="img/product2.jpg" alt="Collar de oro de 18k, Sol"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Sol</p>
+                        <p class="card-price">630€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-collection" data-id="col-3" data-price="1480">
+                    <div class="card-image"><img src="img/product3.jpg" alt="Collar de oro de 18k, Cruz"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Cruz</p>
+                        <p class="card-price">1.480€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+                <article class="gallery-card card-collection" data-id="col-4" data-price="2989">
+                    <div class="card-image"><img src="img/product4.jpg" alt="Collar de oro de 18k, Cadena trenzada"></div>
+                    <div class="card-body">
+                        <p class="card-name">Collar de oro de 18k, Cadena trenzada</p>
+                        <p class="card-price">2.989€</p>
+                    </div>
+                    <button class="favorite-button" type="button" aria-pressed="false" aria-label="Añadir a favoritos"><span class="material-symbols-outlined">favorite</span></button>
+                </article>
+            </div>
+            <p class="empty-message" id="empty-message" hidden>No hay productos en este rango de precio.</p>
+        </section>
+
+        <section id="reviews">
+            <h2 class="section-title">Opiniones de nuestros clientes</h2>
+            <div class="reviews-layout">
+                <div class="reviews panel" id="reviews-carousel" role="region" aria-roledescription="carrusel" aria-label="Opiniones de clientes">
+                    <button class="carousel-button carousel-button-prev" type="button" aria-label="Opinión anterior"><span class="material-symbols-outlined">chevron_left</span></button>
+                    <figure class="review is-active">
+                        <p class="review-stars" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>El collar de zafiro llegó en una caja preciosa y es todavía más bonito en persona.</blockquote>
+                        <figcaption>Lucía M.</figcaption>
+                    </figure>
+                    <figure class="review">
+                        <p class="review-stars" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>Repararon la cadena de mi abuela en dos días. Parece nueva.</blockquote>
+                        <figcaption>Carmen R.</figcaption>
+                    </figure>
+                    <figure class="review">
+                        <p class="review-stars" aria-label="5 de 5 estrellas">★★★★★</p>
+                        <blockquote>Muy buena calidad por el precio, y el equipo me ayudó a elegir el regalo perfecto.</blockquote>
+                        <figcaption>Javier P.</figcaption>
+                    </figure>
+                    <button class="carousel-button carousel-button-next" type="button" aria-label="Opinión siguiente"><span class="material-symbols-outlined">chevron_right</span></button>
+                    <div class="carousel-dots"></div>
+                </div>
+
+                <form class="review-form panel" id="review-form" novalidate>
+                    <h3 class="review-form-title">Deja tu opinión</h3>
+                    <label class="field-label" for="review-name">Nombre</label>
+                    <input class="field-input" id="review-name" type="text" maxlength="40" placeholder="Tu nombre" autocomplete="given-name">
+                    <fieldset class="rating-field">
+                        <legend class="field-label">Tu valoración</legend>
+                        <div class="rating-input">
+                            <input type="radio" name="rating" id="star-5" value="5"><label for="star-5" title="5 estrellas">★<span class="visually-hidden">5 estrellas</span></label>
+                            <input type="radio" name="rating" id="star-4" value="4"><label for="star-4" title="4 estrellas">★<span class="visually-hidden">4 estrellas</span></label>
+                            <input type="radio" name="rating" id="star-3" value="3"><label for="star-3" title="3 estrellas">★<span class="visually-hidden">3 estrellas</span></label>
+                            <input type="radio" name="rating" id="star-2" value="2"><label for="star-2" title="2 estrellas">★<span class="visually-hidden">2 estrellas</span></label>
+                            <input type="radio" name="rating" id="star-1" value="1"><label for="star-1" title="1 estrella">★<span class="visually-hidden">1 estrella</span></label>
+                        </div>
+                    </fieldset>
+                    <label class="field-label" for="review-comment">Comentario</label>
+                    <textarea class="field-input" id="review-comment" rows="4" maxlength="300" placeholder="Cuéntanos tu experiencia con nuestras joyas…"></textarea>
+                    <p class="char-count"><span id="comment-count">0</span>/300</p>
+                    <button class="button button-primary" type="submit">Publicar opinión</button>
+                    <p class="form-message" id="review-message" role="status"></p>
+                </form>
+            </div>
+        </section>
+
+        <section id="repair">
+            <h2 class="section-title">Servicio de reparación</h2>
+            <figure class="repair-image">
+                <img src="img/fixpic.jpg" alt="Reparación de joyas en nuestro taller">
+            </figure>
+        </section>
+
+        <section id="visit">
+            <h2 class="section-title">Visita nuestra tienda</h2>
+            <div class="visit-grid">
+                <div class="panel">
+                    <p class="open-status" id="open-status" role="status">Comprobando horario…</p>
+                    <table class="hours-table" id="hours-table">
+                        <tbody>
+                            <tr data-day="1" data-hours="10:00-14:00,17:00-20:30"><th scope="row">Lunes</th><td>10:00 - 14:00 / 17:00 - 20:30</td></tr>
+                            <tr data-day="2" data-hours="10:00-14:00,17:00-20:30"><th scope="row">Martes</th><td>10:00 - 14:00 / 17:00 - 20:30</td></tr>
+                            <tr data-day="3" data-hours="10:00-14:00,17:00-20:30"><th scope="row">Miércoles</th><td>10:00 - 14:00 / 17:00 - 20:30</td></tr>
+                            <tr data-day="4" data-hours="10:00-14:00,17:00-20:30"><th scope="row">Jueves</th><td>10:00 - 14:00 / 17:00 - 20:30</td></tr>
+                            <tr data-day="5" data-hours="10:00-14:00,17:00-20:30"><th scope="row">Viernes</th><td>10:00 - 14:00 / 17:00 - 20:30</td></tr>
+                            <tr data-day="6" data-hours="10:00-14:00"><th scope="row">Sábado</th><td>10:00 - 14:00</td></tr>
+                            <tr data-day="0" data-hours=""><th scope="row">Domingo</th><td>Cerrado</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <div class="panel">
+                    <h3 class="visit-title">Habla con nosotros</h3>
+                    <p>¿Dudas sobre una pieza, un regalo o una reparación? Llámanos o escríbenos un correo.</p>
+                    <p><a href="tel:+34487374334">+34 487374334</a></p>
+                    <p><a href="mailto:verobella.jewelry@bussiness.com">verobella.jewelry@bussiness.com</a></p>
+                </div>
+            </div>
+        </section>
+
+        <section id="catalog">
+            <h2 class="section-title">Gestiona el catálogo</h2>
+
+            <form class="crud-form panel" id="crud-form" novalidate>
+                <h3 class="crud-form-title" id="crud-form-title">Añadir una joya</h3>
+                <input id="crud-id" type="hidden">
+
+                <label class="field-label" for="crud-name">Nombre</label>
+                <input class="field-input" id="crud-name" type="text" maxlength="60" placeholder="Collar de oro de 18k, Perla">
+
+                <label class="field-label" for="crud-price">Precio (€)</label>
+                <input class="field-input" id="crud-price" type="number" min="1" placeholder="850">
+
+                <label class="field-label" for="crud-image">Imagen</label>
+                <select class="field-input" id="crud-image"></select>
+
+                <div class="crud-form-buttons">
+                    <button class="button button-primary" id="crud-submit" type="submit">Añadir joya</button>
+                    <button class="button button-outline" id="crud-cancel" type="button" hidden>Cancelar edición</button>
+                    <button class="button button-outline" id="crud-reset" type="button">Restaurar catálogo inicial</button>
+                </div>
+
+                <p class="form-message" id="crud-message" role="status"></p>
+            </form>
+
+            <p class="crud-count" id="crud-count" role="status"></p>
+            <div class="card-grid card-grid-four" id="crud-list"></div>
+            <p class="empty-message" id="crud-empty" hidden>No hay joyas en el catálogo. Añade la primera con el formulario.</p>
+        </section>
+
+        <section id="newsletter">
+            <div class="newsletter panel">
+                <h2 class="newsletter-title">Únete a nuestra newsletter</h2>
+                <p class="newsletter-text">Sé el primero en conocer las nuevas colecciones y las ofertas especiales.</p>
+                <form class="newsletter-form" id="newsletter-form" novalidate>
+                    <label class="visually-hidden" for="newsletter-email">Correo electrónico</label>
+                    <input class="newsletter-input" id="newsletter-email" type="email" placeholder="Tu correo electrónico" autocomplete="email" required>
+                    <button class="button button-primary" type="submit">Suscribirme</button>
+                </form>
+                <p class="form-message" id="form-message" role="status"></p>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer" id="contact">
+        <p class="footer-contact">verobella.jewelry@bussiness.com TLF +34 923 63 38 94</p>
+        <nav class="footer-links" aria-label="Navegación del pie de página">
+            <a href="#">Atención al cliente</a>
+            <a href="#">Trabaja con nosotros</a>
+            <a href="#">Empresas</a>
+            <a href="#">Privacidad y condiciones</a>
+        </nav>
+    </footer>
+
+    <dialog class="info-dialog" id="info-dialog" aria-labelledby="info-title">
+        <button class="info-close" id="info-close" type="button" aria-label="Cerrar">
+            <span class="material-symbols-outlined">close</span>
+        </button>
+        <h2 class="info-title" id="info-title"></h2>
+        <div class="info-body" id="info-body"></div>
+        <a class="button button-primary info-action" id="info-action" hidden>Llamar ahora</a>
+    </dialog>
+
+    <button class="back-to-top" id="back-to-top" type="button" aria-label="Volver arriba"><span class="material-symbols-outlined">arrow_upward</span></button>
+
+</body>
+
+</html>

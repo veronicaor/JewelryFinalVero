@@ -1,0 +1,1346 @@
+/* ===== 1. DESIGN TOKENS ===== */
+:root {
+    --gold: rgb(191, 163, 23);
+    --olive: rgb(164, 146, 53);
+    --emerald: rgb(11, 122, 95);
+    --sapphire: rgb(7, 27, 125);
+    --ruby: rgb(153, 31, 33);
+    --navy: #1F0D40;
+    --ink: #000;
+    --page-bg: rgba(245, 245, 193, 0.741);
+
+    --card-best: var(--gold);
+    --card-new-1: var(--emerald);
+    --card-new-2: var(--sapphire);
+    --card-new-3: var(--ruby);
+    --card-collection: var(--olive);
+
+    --panel-bg: rgba(255, 255, 255, 0.6);
+    --panel-text: var(--ink);
+    --panel-accent: var(--navy);
+    --panel-line: rgba(0, 0, 0, 0.15);
+    --panel-focus: var(--navy);
+    --status-open: #1b7f3b;
+    --status-closed: var(--ruby);
+
+    --hero-bg: #fbeedd;
+    --hero-overlay: linear-gradient(135deg, rgba(255, 240, 214, 0.8), rgba(255, 214, 224, 0.6));
+    --hero-text: var(--navy);
+
+    --filter-bg: linear-gradient(135deg, #ffe4ec, #ffd1de);
+    --filter-text: var(--navy);
+
+    --favorite-red: #e11d2e;
+    --star-color: #d4a017;
+    --star-empty: rgba(0, 0, 0, 0.2);
+
+    --main-padding: 20px;
+    --grid-gap: 16px;
+}
+
+
+/* ===== 2. BASE ===== */
+*,
+*::before,
+*::after {
+    box-sizing: border-box;
+}
+
+[hidden] {
+    display: none !important;
+}
+
+html {
+    scroll-behavior: smooth;
+    scroll-padding-top: 110px;
+}
+
+body {
+    margin: 0;
+    background-color: var(--page-bg);
+    color: var(--ink);
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+}
+
+img {
+    display: block;
+    max-width: 100%;
+}
+
+main {
+    padding: var(--main-padding);
+    max-width: 1280px;
+    margin: 0 auto;
+}
+
+.material-symbols-outlined {
+    font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+:focus-visible {
+    outline: 3px solid var(--navy);
+    outline-offset: 2px;
+}
+
+.visually-hidden {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+}
+
+/* Buttons */
+.button {
+    display: inline-block;
+    padding: 12px 24px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    font: inherit;
+    font-weight: 700;
+    text-align: center;
+    text-decoration: none;
+    cursor: pointer;
+    transition: transform 0.15s;
+}
+
+.button:hover {
+    transform: translateY(-2px);
+}
+
+.button-primary {
+    background-color: var(--gold);
+    color: var(--ink);
+}
+
+.button-outline {
+    background-color: rgba(255, 255, 255, 0.5);
+    border-color: var(--hero-text);
+    color: var(--hero-text);
+}
+
+/* Boxes (benefits, reviews, opening hours, newsletter) */
+.panel {
+    padding: 16px;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    background-color: var(--panel-bg);
+    color: var(--panel-text);
+}
+
+.panel a {
+    color: inherit;
+}
+
+/* Keyboard focus must stay visible on dark panels */
+.panel :focus-visible,
+.panel:focus-visible {
+    outline-color: var(--panel-focus);
+}
+
+
+/* ===== 3. HEADER AND MENU ===== */
+.site-header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    display: flex;
+    justify-content: space-evenly;
+    align-items: center;
+    background-color: var(--gold);
+}
+
+.header-logo {
+    width: 100px;
+    height: 100px;
+}
+
+.header-logo img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+}
+
+.main-nav {
+    display: flex;
+    gap: 28px;
+}
+
+.main-nav a {
+    padding: 6px 2px;
+    border-bottom: 2px solid transparent;
+    color: var(--ink);
+    font-weight: 600;
+    text-decoration: none;
+}
+
+.main-nav a:hover,
+.main-nav a.is-active {
+    border-bottom-color: var(--navy);
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.icon-button {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.icon-button.has-favorites {
+    color: var(--favorite-red);
+}
+
+.icon-button.has-favorites .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+}
+
+.favorites-count {
+    position: absolute;
+    top: -4px;
+    right: -6px;
+    min-width: 18px;
+    height: 18px;
+    padding: 0 4px;
+    border-radius: 9px;
+    background-color: var(--navy);
+    color: #fff;
+    font-size: 11px;
+    line-height: 18px;
+    text-align: center;
+}
+
+.favorites-count.is-empty {
+    display: none;
+}
+
+/* The hamburger button only shows on tablet and mobile */
+.menu-button {
+    display: none;
+}
+
+
+/* ===== 4. HERO BANNER ===== */
+.hero {
+    position: relative;
+    display: grid;
+    place-items: center;
+    min-height: 440px;
+    overflow: hidden;
+    isolation: isolate;
+    background-color: var(--hero-bg);
+    color: var(--hero-text);
+    text-align: center;
+}
+
+.hero-image {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.hero::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: var(--hero-overlay);
+}
+
+.hero-content {
+    max-width: 720px;
+    padding: 40px 20px;
+}
+
+.hero-title {
+    margin: 0 0 12px;
+    font-size: clamp(2rem, 5vw, 3.4rem);
+    line-height: 1.1;
+}
+
+.hero-text {
+    margin: 0 0 24px;
+    font-size: 1.15rem;
+}
+
+.hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 12px;
+}
+
+
+/* ===== 5. BENEFITS (clickable boxes) ===== */
+.benefits {
+    --columns: 4;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+    margin-top: 8px;
+}
+
+/* Every flex child takes 1 / --columns of the row width */
+.benefits > *,
+.card-grid > * {
+    flex: 0 0 calc((100% - (var(--columns) - 1) * var(--grid-gap)) / var(--columns));
+    min-width: 0;
+}
+
+.benefit {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    font: inherit;
+    text-align: center;
+    cursor: pointer;
+    transition: box-shadow 0.15s;
+}
+
+.benefit:hover {
+    box-shadow: 0 6px 14px rgba(0, 0, 0, 0.2);
+}
+
+.benefit .material-symbols-outlined {
+    font-size: 36px;
+    color: var(--panel-accent);
+}
+
+.benefit-title {
+    display: block;
+    font-weight: 700;
+}
+
+.benefit-text {
+    display: block;
+    margin-top: 2px;
+    font-size: 14px;
+}
+
+.benefit-more {
+    display: block;
+    margin-top: 6px;
+    font-size: 13px;
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+
+/* ===== 6. SECTION TITLES ===== */
+.section-title {
+    margin: 28px 0 16px;
+    padding: 8px 16px;
+    background-color: var(--gold);
+    border-radius: 8px;
+}
+
+
+/* ===== 7. PRODUCT CARDS (gallery) ===== */
+.card-grid {
+    --columns: 3;
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--grid-gap);
+}
+
+.card-grid-four {
+    --columns: 4;
+}
+
+.gallery-card {
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+    background-color: var(--card-bg);
+    transition: transform 0.2s, box-shadow 0.2s;
+}
+
+.gallery-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 8px 18px rgba(0, 0, 0, 0.25);
+}
+
+/* Colors of each card type */
+.card-best {
+    --card-bg: var(--card-best);
+    --card-name: var(--ink);
+    --card-price: var(--navy);
+}
+
+.card-new-1 {
+    --card-bg: var(--card-new-1);
+    --card-name: var(--gold);
+    --card-price: var(--gold);
+}
+
+.card-new-2 {
+    --card-bg: var(--card-new-2);
+    --card-name: var(--gold);
+    --card-price: var(--gold);
+}
+
+.card-new-3 {
+    --card-bg: var(--card-new-3);
+    --card-name: var(--gold);
+    --card-price: var(--gold);
+}
+
+.card-collection {
+    --card-bg: var(--card-collection);
+    --card-name: var(--ink);
+    --card-price: var(--ink);
+}
+
+.card-image {
+    width: 100%;
+    height: 200px;
+}
+
+.card-image img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.card-body {
+    padding: 6px 14px 10px;
+}
+
+.card-name {
+    margin: 8px 0 4px;
+    color: var(--card-name);
+}
+
+.card-price {
+    margin: 0 0 6px;
+    font-weight: 700;
+    color: var(--card-price);
+}
+
+/* Favorite heart: gray, red when active */
+.favorite-button {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background-color: rgba(255, 255, 255, 0.92);
+    color: #555;
+    cursor: pointer;
+    transition: transform 0.15s, color 0.15s;
+}
+
+.favorite-button:hover {
+    transform: scale(1.12);
+}
+
+.favorite-button[aria-pressed="true"] {
+    background-color: #fff;
+    color: var(--favorite-red);
+}
+
+.favorite-button[aria-pressed="true"] .material-symbols-outlined {
+    font-variation-settings: 'FILL' 1, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    animation: heart-pop 0.35s;
+}
+
+@keyframes heart-pop {
+    0% {
+        transform: scale(0.6);
+    }
+
+    60% {
+        transform: scale(1.3);
+    }
+
+    100% {
+        transform: scale(1);
+    }
+}
+
+
+/* ===== 8. PRICE FILTER BAR ===== */
+.filter-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 16px 28px;
+    margin-bottom: 24px;
+    padding: 22px 28px;
+    border: 2px solid var(--gold);
+    border-radius: 24px;
+    background: var(--filter-bg);
+    color: var(--filter-text);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+}
+
+.filter-label {
+    margin: 0;
+    font-size: 1.4rem;
+    font-weight: 800;
+}
+
+.filter-count {
+    margin: 4px 0 0;
+    font-size: 0.95rem;
+}
+
+.filter-controls {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+}
+
+.filter-button,
+.sort-select {
+    padding: 14px 26px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    background-color: #fff;
+    color: var(--filter-text);
+    font: inherit;
+    font-size: 1.05rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.15s, background-color 0.15s;
+}
+
+.filter-button:hover,
+.sort-select:hover {
+    background-color: #fff8e1;
+    transform: translateY(-2px);
+}
+
+.filter-button.is-active {
+    background-color: var(--gold);
+    color: var(--ink);
+    font-weight: 800;
+    box-shadow: 0 4px 12px rgba(191, 163, 23, 0.5);
+}
+
+.empty-message {
+    padding: 20px;
+    text-align: center;
+}
+
+
+/* ===== 9. REVIEWS (carousel + form) ===== */
+.reviews-layout {
+    display: flex;
+    align-items: flex-start;
+    gap: var(--grid-gap);
+}
+
+.reviews {
+    position: relative;
+    display: flex;
+    flex: 1.2 1 0;
+    flex-direction: column;
+    justify-content: center;
+    min-width: 0;
+    min-height: 300px;
+    padding: 24px 60px 20px;
+    text-align: center;
+}
+
+.review {
+    display: none;
+    margin: 0;
+}
+
+.review.is-active {
+    display: block;
+}
+
+.review-stars {
+    margin: 0;
+    font-size: 1.2rem;
+    letter-spacing: 3px;
+    color: var(--panel-accent);
+}
+
+.review blockquote {
+    max-width: 640px;
+    margin: 8px auto 12px;
+    font-size: 1.15rem;
+    font-style: italic;
+    overflow-wrap: anywhere;
+}
+
+.review figcaption {
+    font-weight: 700;
+}
+
+.carousel-button {
+    position: absolute;
+    top: 50%;
+    transform: translateY(-50%);
+    display: inline-flex;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--panel-text);
+    cursor: pointer;
+}
+
+.carousel-button-prev {
+    left: 10px;
+}
+
+.carousel-button-next {
+    right: 10px;
+}
+
+.carousel-dots {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 8px;
+    margin-top: 14px;
+}
+
+.carousel-dot {
+    width: 10px;
+    height: 10px;
+    padding: 0;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--panel-text);
+    opacity: 0.3;
+    cursor: pointer;
+}
+
+.carousel-dot.is-active {
+    opacity: 1;
+}
+
+/* Review form */
+.review-form {
+    display: flex;
+    flex: 1 1 0;
+    flex-direction: column;
+    gap: 10px;
+    min-width: 0;
+}
+
+.review-form-title {
+    margin: 0;
+}
+
+.field-label {
+    padding: 0;
+    font-weight: 600;
+}
+
+.field-input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 2px solid var(--gold);
+    border-radius: 12px;
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+textarea.field-input {
+    resize: vertical;
+}
+
+.field-input[aria-invalid="true"],
+.newsletter-input[aria-invalid="true"] {
+    border-color: var(--ruby);
+}
+
+.char-count {
+    margin: 0;
+    font-size: 12px;
+    text-align: right;
+}
+
+/* Stars: reverse order so they fill towards the left */
+.rating-field {
+    margin: 0;
+    padding: 0;
+    border: 0;
+}
+
+.rating-input {
+    position: relative;
+    display: inline-flex;
+    flex-direction: row-reverse;
+    justify-content: flex-end;
+}
+
+.rating-input input {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    opacity: 0;
+}
+
+.rating-input label {
+    padding: 0 3px;
+    color: var(--star-empty);
+    font-size: 2rem;
+    line-height: 1.2;
+    cursor: pointer;
+    transition: color 0.15s;
+}
+
+.rating-input label:hover,
+.rating-input label:hover ~ label,
+.rating-input input:checked ~ label {
+    color: var(--star-color);
+}
+
+.rating-input input:focus-visible + label {
+    outline: 3px solid var(--panel-focus);
+    outline-offset: 2px;
+    border-radius: 6px;
+}
+
+
+/* ===== 10. REPAIR SERVICE (full-width image) ===== */
+.repair-image {
+    margin: 0;
+}
+
+.repair-image img {
+    width: 100%;
+    height: 380px;
+    object-fit: cover;
+    border: 2px solid var(--gold);
+    border-radius: 15px;
+}
+
+
+/* ===== 11. VISIT OUR STORE (opening hours) ===== */
+.visit-grid {
+    display: flex;
+    gap: var(--grid-gap);
+}
+
+.visit-grid > * {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.open-status {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    margin: 0 0 12px;
+    font-weight: 700;
+}
+
+.open-status::before {
+    content: "";
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background-color: currentColor;
+}
+
+.open-status.is-open {
+    color: var(--status-open);
+}
+
+.open-status.is-closed {
+    color: var(--status-closed);
+}
+
+.hours-table {
+    width: 100%;
+    border-collapse: collapse;
+}
+
+.hours-table th,
+.hours-table td {
+    padding: 8px 6px;
+    border-bottom: 1px solid var(--panel-line);
+    text-align: left;
+}
+
+.hours-table tr.is-today {
+    background-color: var(--panel-line);
+    font-weight: 700;
+}
+
+.visit-title {
+    margin-top: 0;
+}
+
+
+/* ===== 12. CRUD: JEWELRY CATALOG ===== */
+.crud-form {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    margin-bottom: 16px;
+}
+
+.crud-form-title {
+    margin: 0;
+}
+
+.crud-form-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 6px;
+}
+
+.crud-count {
+    margin: 0 0 12px;
+    font-weight: 700;
+    text-align: center;
+}
+
+.crud-actions {
+    display: flex;
+    gap: 8px;
+    margin-top: 8px;
+}
+
+.crud-button {
+    padding: 6px 14px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+    font-size: 14px;
+    font-weight: 600;
+    cursor: pointer;
+}
+
+.crud-button:hover {
+    background-color: #fff8e1;
+}
+
+.crud-button-danger {
+    border-color: var(--ruby);
+    color: var(--ruby);
+}
+
+.crud-button-danger:hover {
+    background-color: #ffe5e5;
+}
+
+
+/* ===== 13. NEWSLETTER ===== */
+.newsletter {
+    padding: 28px 20px;
+    text-align: center;
+}
+
+.newsletter-title {
+    margin: 0 0 8px;
+}
+
+.newsletter-text {
+    margin: 0 0 16px;
+}
+
+.newsletter-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 10px;
+}
+
+.newsletter-input {
+    flex: 1 1 260px;
+    max-width: 360px;
+    padding: 12px 18px;
+    border: 2px solid var(--gold);
+    border-radius: 999px;
+    background-color: #fff;
+    color: var(--ink);
+    font: inherit;
+}
+
+.form-message {
+    min-height: 1.4em;
+    margin: 12px 0 0;
+    font-weight: 600;
+}
+
+.form-message.is-error {
+    color: var(--status-closed);
+}
+
+.form-message.is-success {
+    color: var(--status-open);
+}
+
+
+/* ===== 14. FOOTER ===== */
+.site-footer {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px 20px;
+    padding: 24px var(--main-padding);
+    font-size: 14px;
+}
+
+.footer-contact {
+    margin: 0;
+}
+
+.footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px 14px;
+}
+
+.footer-links a {
+    color: var(--ink);
+    text-decoration: none;
+}
+
+.footer-links a::before,
+.footer-links a::after {
+    content: "-";
+}
+
+
+/* ===== 15. BACK TO TOP BUTTON AND SCROLL REVEAL ===== */
+.back-to-top {
+    position: fixed;
+    right: 18px;
+    bottom: 18px;
+    z-index: 90;
+    display: none;
+    padding: 10px;
+    border: 0;
+    border-radius: 50%;
+    background-color: var(--navy);
+    color: #fff;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+}
+
+.back-to-top.is-visible {
+    display: inline-flex;
+}
+
+.reveal {
+    opacity: 0;
+    transform: translateY(18px);
+    transition: opacity 0.5s, transform 0.5s;
+}
+
+.reveal.is-visible {
+    opacity: 1;
+    transform: none;
+}
+
+/* Keeps the card hover lift after the reveal animation has finished */
+.gallery-card.is-visible:hover {
+    transform: translateY(-4px);
+}
+
+/* For visitors who turned animations off on their device */
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .reveal,
+    .gallery-card,
+    .favorite-button,
+    .button,
+    .filter-button,
+    .sort-select {
+        transition: none;
+    }
+
+    .favorite-button[aria-pressed="true"] .material-symbols-outlined {
+        animation: none;
+    }
+
+    .reveal {
+        opacity: 1;
+        transform: none;
+    }
+}
+
+
+/* ===== 16. INFO WINDOW (when a benefit is clicked) ===== */
+.info-dialog {
+    width: min(92vw, 480px);
+    padding: 28px 24px 24px;
+    border: 2px solid var(--gold);
+    border-radius: 20px;
+    background-color: #fffdf2;
+    color: var(--ink);
+}
+
+.info-dialog::backdrop {
+    background-color: rgba(31, 13, 64, 0.55);
+}
+
+.info-close {
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    display: inline-flex;
+    padding: 6px;
+    border: 0;
+    border-radius: 50%;
+    background: transparent;
+    color: var(--ink);
+    cursor: pointer;
+}
+
+.info-title {
+    margin: 0 0 12px;
+    padding-right: 30px;
+    color: var(--navy);
+}
+
+.info-body p {
+    margin: 8px 0;
+    line-height: 1.5;
+}
+
+.info-action {
+    margin-top: 12px;
+}
+
+
+/* ===== 17. TABLET (up to 922px) ===== */
+/* Jewel colors + white text, 2 columns */
+@media screen and (max-width: 922px) {
+
+    :root {
+        --card-best: #1b6b7a;
+        --card-new-1: #5b3a8c;
+        --card-new-2: #b5472f;
+        --card-new-3: #2f6b4f;
+        --card-collection: #44546a;
+
+        --panel-bg: var(--navy);
+        --panel-text: #fff;
+        --panel-accent: #ffe29a;
+        --panel-line: rgba(255, 255, 255, 0.25);
+        --panel-focus: #ffe29a;
+        --status-open: #7ee2a0;
+        --status-closed: #ff9a9a;
+
+        --hero-bg: #e6eef8;
+        --hero-overlay: linear-gradient(135deg, rgba(226, 236, 248, 0.82), rgba(236, 222, 246, 0.62));
+
+        --filter-bg: linear-gradient(135deg, #f7dcef, #e6d6f8);
+
+        --star-color: #ffe29a;
+        --star-empty: rgba(255, 255, 255, 0.35);
+
+        --main-padding: 15px;
+    }
+
+    /* Header with a dropdown menu */
+    .header-logo {
+        width: 70px;
+        height: 70px;
+    }
+
+    .site-header {
+        justify-content: space-between;
+        padding: 4px 16px;
+    }
+
+    .menu-button {
+        display: inline-flex;
+    }
+
+    .main-nav {
+        position: absolute;
+        top: 100%;
+        left: 0;
+        right: 0;
+        display: none;
+        flex-direction: column;
+        gap: 0;
+        padding: 8px 16px 16px;
+        border-top: 1px solid rgba(0, 0, 0, 0.2);
+        background-color: var(--gold);
+    }
+
+    .main-nav.is-open {
+        display: flex;
+    }
+
+    .main-nav a {
+        padding: 12px 4px;
+    }
+
+    .hero {
+        min-height: 360px;
+    }
+
+    .panel {
+        border-radius: 24px;
+    }
+
+    /* Benefits and cards: 2 per row */
+    .benefits,
+    .card-grid,
+    .card-grid-four {
+        --columns: 2;
+    }
+
+    main .gallery-card {
+        --card-name: #fff;
+        --card-price: #ffe29a;
+        border-radius: 24px;
+        text-align: center;
+    }
+
+    .card-image {
+        height: 240px;
+    }
+
+    /* Centered filter bar */
+    .filter-bar {
+        justify-content: center;
+        border-radius: 28px;
+        text-align: center;
+    }
+
+    .filter-controls {
+        justify-content: center;
+    }
+
+    /* Reviews and opening hours: one column */
+    .reviews-layout,
+    .visit-grid {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .reviews,
+    .review-form,
+    .visit-grid > * {
+        flex: none;
+    }
+
+    /* Footer centered in a column */
+    .site-footer {
+        flex-direction: column;
+        justify-content: center;
+        text-align: center;
+    }
+
+    .footer-links {
+        justify-content: center;
+    }
+
+    .crud-actions {
+        justify-content: center;
+    }
+}
+
+
+/* ===== 18. MOBILE (up to 678px) ===== */
+/* Soft pastel colors + dark text, 1 column */
+@media screen and (max-width: 678px) {
+
+    :root {
+        --card-best: #ffd6a5;
+        --card-new-1: #caffbf;
+        --card-new-2: #d7c4f7;
+        --card-new-3: #ffc8dd;
+        --card-collection: #bde0fe;
+
+        --panel-bg: #ffe8cc;
+        --panel-text: #2b2118;
+        --panel-accent: #6b1e3b;
+        --panel-line: rgba(0, 0, 0, 0.15);
+        --panel-focus: var(--navy);
+        --status-open: #14692f;
+        --status-closed: #a31616;
+
+        --hero-bg: #ffe6dc;
+        --hero-overlay: linear-gradient(135deg, rgba(255, 228, 214, 0.84), rgba(255, 214, 232, 0.64));
+        --hero-text: #2b2118;
+
+        --filter-bg: linear-gradient(135deg, #ffe2d6, #ffd3e4);
+        --filter-text: #2b2118;
+
+        --star-color: #b8860b;
+        --star-empty: rgba(0, 0, 0, 0.2);
+
+        --main-padding: 10px;
+        --grid-gap: 10px;
+    }
+
+    .header-logo {
+        width: 40px;
+        height: 40px;
+    }
+
+    .site-header {
+        padding: 6px 10px;
+    }
+
+    h2 {
+        font-size: 20px;
+    }
+
+    .hero {
+        min-height: 320px;
+    }
+
+    .hero-text {
+        font-size: 1rem;
+    }
+
+    .hero-actions {
+        flex-direction: column;
+    }
+
+    .hero-actions .button {
+        width: 100%;
+    }
+
+    .panel {
+        border-radius: 12px;
+    }
+
+    /* Benefits and cards: 1 per row */
+    .benefits,
+    .card-grid,
+    .card-grid-four {
+        --columns: 1;
+    }
+
+    /* Benefits: icon on the left */
+    .benefit {
+        flex-direction: row;
+        gap: 14px;
+        text-align: left;
+    }
+
+    /* Cards: horizontal layout */
+    main .gallery-card {
+        --card-name: #2b2118;
+        --card-price: #6b1e3b;
+        flex-direction: row;
+        align-items: stretch;
+        border-radius: 12px;
+        text-align: left;
+    }
+
+    .card-image {
+        width: 40%;
+        height: auto;
+        min-height: 130px;
+        flex-shrink: 0;
+    }
+
+    .card-body {
+        align-self: center;
+        padding: 8px 12px;
+    }
+
+    .card-name {
+        font-size: 14px;
+    }
+
+    .favorite-button {
+        top: auto;
+        bottom: 8px;
+        right: 8px;
+    }
+
+    /* Filter bar: full-width buttons */
+    .filter-bar {
+        flex-direction: column;
+        align-items: stretch;
+        padding: 18px;
+        border-radius: 20px;
+    }
+
+    .filter-controls {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .filter-button,
+    .sort-select {
+        width: 100%;
+    }
+
+    .reviews {
+        min-height: 280px;
+        padding: 20px 44px 16px;
+    }
+
+    .review blockquote {
+        font-size: 1rem;
+    }
+
+    /* Repair: the image stays full width, a bit shorter */
+    .repair-image img {
+        height: 220px;
+    }
+
+    .crud-form-buttons {
+        flex-direction: column;
+    }
+
+    .crud-form-buttons .button {
+        width: 100%;
+    }
+
+    .crud-actions {
+        justify-content: flex-start;
+    }
+
+    .newsletter-form {
+        flex-direction: column;
+    }
+
+    .newsletter-input {
+        max-width: 100%;
+    }
+
+    /* Footer: smaller text and stacked links */
+    .site-footer {
+        padding: 20px 10px;
+        font-size: 12px;
+    }
+
+    .footer-links {
+        flex-direction: column;
+        align-items: center;
+    }
+}
